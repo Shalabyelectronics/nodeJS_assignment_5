@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# the course's brief and the coach's notes
+assignment*.json
+download*.json
+/1791830804158-12e3f564d70c74b7.pdf
+AGENTS.md
+CLAUDE.md
+.mcp.json
+.claude/
+QUESTIONS.md
+PROGRESS.md
+RESOURCES.md
