@@ -1,6 +1,8 @@
 import { checkConnection } from "./DB/connection.js";
 import user from "./DB/models/user.model.js";
 import express from "express";
+import Post from "./DB/models/post.model.js";
+import Comment from "./DB/models/comment.model.js";
 const PORT = 3000;
 
 async function bootstrap() {
@@ -25,6 +27,8 @@ async function bootstrap() {
   });
   await checkConnection();
   await user.sync();
+  await Post.sync();
+  await Comment.sync();
 }
 
 bootstrap();
