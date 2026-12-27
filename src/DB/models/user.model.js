@@ -28,7 +28,7 @@ const user = sequelize.define(
       validate: {
         checkPasswordLength(value) {
           if (value.length <= 6) {
-            throw new Error("Passwrod must be greater than 6");
+            throw new Error("Password must be greater than 6");
           }
         },
       },
@@ -42,7 +42,7 @@ const user = sequelize.define(
     hooks: {
       beforeCreate: function checkNameLength(user) {
         if (user.name.length <= 2) {
-          throw new Error("name length must be greater the 2");
+          throw new Error("name length must be greater than 2");
         }
       },
     },
