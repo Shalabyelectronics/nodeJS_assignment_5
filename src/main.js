@@ -1,25 +1,30 @@
 import { checkConnection } from "./DB/connection.js";
+import user from "./DB/models/user.model.js";
 import express from "express";
 const PORT = 3000;
 
-const app = express();
-app.use(express.json());
+async function bootstrap() {
+  const app = express();
+  app.use(express.json());
 
-app.use((req, res) => {
-  return res.status(404).json({ message: "page not found" });
-});
-app.use((err,req, res,next) => {
-    if(err){
-        return res.status(err.status || 500).json({ message: "server error" });
+  app.use((req, res) => {
+    return res.status(404).json({ message: "page not found" });
+  });
+  app.use((err, req, res, next) => {
+    if (err) {
+      return res.status(err.status || 500).json({ message: "server error" });
     }
-  
-});
+  });
 
-app.listen(PORT, (err) => {
-  if (err) {
-    console.error("Failed to start server:", err);
-    return;
-  }
-  console.log(`Server connected and listening on port ${PORT}`);
-});
-checkConnection();
+  app.listen(PORT, (err) => {
+    if (err) {
+      console.error("Failed to start server:", err);
+      return;
+    }
+    console.log(`Server connected and listening on port ${PORT}`);
+  });
+  await checkConnection();
+  await user.sync();
+}
+
+bootstrap();
