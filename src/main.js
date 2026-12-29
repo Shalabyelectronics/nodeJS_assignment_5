@@ -3,11 +3,13 @@ import user from "./DB/models/user.model.js";
 import express from "express";
 import Post from "./DB/models/post.model.js";
 import Comment from "./DB/models/comment.model.js";
+import userRouter from "./Module/User/user.controller.js";
 const PORT = 3000;
 
 async function bootstrap() {
   const app = express();
   app.use(express.json());
+  app.use("/users", userRouter);
 
   app.use((req, res) => {
     return res.status(404).json({ message: "page not found" });
