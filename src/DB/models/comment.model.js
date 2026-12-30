@@ -29,12 +29,14 @@ Comment.belongsTo(user, {
     name: "userId",
     allowNull: false,
   },
+  as: "user",
 });
 Comment.belongsTo(Post, {
   foreignKey: {
     name: "postId",
     allowNull: false,
   },
+  as: "post",
 });
 Post.hasMany(Comment, {
   foreignKey: {

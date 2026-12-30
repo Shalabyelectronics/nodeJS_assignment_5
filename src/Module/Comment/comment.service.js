@@ -1,4 +1,7 @@
+import { Op } from "sequelize";
 import Comment from "../../DB/models/comment.model.js";
+import Post from "../../DB/models/post.model.js";
+import user from "../../DB/models/user.model.js";
 
 export async function createPostComments(comments) {
   try {
@@ -42,4 +45,29 @@ export async function findOrCreateComment({ postId, userId, content }) {
     }
     throw err;
   }
+}
+export async function searchForCommentByword(word) {
+  const result = await Comment.findAndCountAll({
+    where: { content: { [Op.like]: `%${word}%` } },
+  });
+  return result;
+}
+export async function getNewestComments(postId) {
+  const result = await Comment.findAll({
+    where: { postId: postId },
+    attributes: ["id", "content", "createdAt"],
+    order: [["createdAt", "DESC"]],
+    limit: 3,
+  });
+  return result;
+}
+export async function getCommentDetails(commentId) {
+  const result = await Comment.findByPk(commentId, {
+    attributes: ["id", "content"],
+    include: [
+      { model: user, as: "user", attributes: ["id", "name", "email"] },
+      { model: Post, as: "post", attributes: ["id", "title", "content"] },
+    ],
+  });
+  return result;
 }
