@@ -44,3 +44,7 @@ export async function deletePost({ postId, userId }) {
   }
   return { isPostExist: false, canDelete: false };
 }
+export async function getPosts() {
+  const posts = await Post.findAll({ attributes: ["id", "title"] });
+  return posts;
+}

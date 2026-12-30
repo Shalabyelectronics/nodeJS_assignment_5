@@ -20,7 +20,7 @@ Comment.init(
   },
   {
     sequelize,
-    name: "Comment",
+    modelName: "Comment",
   },
 );
 
@@ -36,5 +36,10 @@ Comment.belongsTo(Post, {
     allowNull: false,
   },
 });
-
+Post.hasMany(Comment, {
+  foreignKey: {
+    name: "postId",
+    allowNull: false,
+  },
+});
 export default Comment;
