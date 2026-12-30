@@ -1,3 +1,5 @@
+import { fn, col } from "sequelize";
+import Comment from "../../DB/models/comment.model.js";
 import Post from "../../DB/models/post.model.js";
 import user from "../../DB/models/user.model.js";
 
@@ -45,6 +47,31 @@ export async function deletePost({ postId, userId }) {
   return { isPostExist: false, canDelete: false };
 }
 export async function getPosts() {
-  const posts = await Post.findAll({ attributes: ["id", "title"] });
+  const posts = await Post.findAll({
+    include: [
+      { model: user, as: "user", attributes: ["id", "name"] },
+      { model: Comment, as: "comments", attributes: ["id", "content"] },
+    ],
+    attributes: ["id", "title"],
+  });
+  return posts;
+}
+export async function getPostCommentCount() {
+  const posts = await Post.findAll({
+    attributes: [
+      "id",
+      "title",
+      "id",
+      [fn("COUNT", col("comments.id")), "commentCount"],
+    ],
+    include: [
+      {
+        model: Comment,
+        as: "comments",
+        attributes: [],
+      },
+    ],
+    group: ["Post.id"],
+  });
   return posts;
 }

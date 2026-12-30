@@ -41,5 +41,6 @@ Post.hasMany(Comment, {
     name: "postId",
     allowNull: false,
   },
+  as: "comments",
 });
 export default Comment;

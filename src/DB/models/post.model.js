@@ -32,5 +32,6 @@ Post.belongsTo(user, {
     name: "userId",
     allowNull: false,
   },
+  as: "user",
 });
 export default Post;

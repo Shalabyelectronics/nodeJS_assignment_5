@@ -1,5 +1,10 @@
 import { Router } from "express";
-import { createPost, deletePost, getPosts } from "./post.service.js";
+import {
+  createPost,
+  deletePost,
+  getPostCommentCount,
+  getPosts,
+} from "./post.service.js";
 
 const postRouter = Router();
 
@@ -46,6 +51,10 @@ postRouter.delete("/:postId", async (req, res, next) => {
 
 postRouter.get("/details", async (req, res, next) => {
   const result = await getPosts();
+  res.status(200).json(result);
+});
+postRouter.get("/comment-count", async (req, res, next) => {
+  const result = await getPostCommentCount();
   res.status(200).json(result);
 });
 
