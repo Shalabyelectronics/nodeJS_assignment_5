@@ -5,6 +5,7 @@ import Post from "./DB/models/post.model.js";
 import Comment from "./DB/models/comment.model.js";
 import userRouter from "./Module/User/user.controller.js";
 import postRouter from "./Module/Post/post.controller.js";
+import commentRouter from "./Module/Comment/comment.controller.js";
 const PORT = 3000;
 
 async function bootstrap() {
@@ -12,6 +13,7 @@ async function bootstrap() {
   app.use(express.json());
   app.use("/users", userRouter);
   app.use("/posts", postRouter);
+  app.use("/comments", commentRouter);
 
   app.use((req, res) => {
     return res.status(404).json({ message: "page not found" });

@@ -51,8 +51,6 @@ export async function upsertUser(req, res, next) {
       res.status(201).json({ message: "User created or updated successfully" });
       return;
     } catch (err) {
-      console.log("-------update Error ---------");
-      console.error(err);
       res.status(400).json({ message: err.name });
       return;
     }
