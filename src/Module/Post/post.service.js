@@ -1,0 +1,46 @@
+import Post from "../../DB/models/post.model.js";
+import user from "../../DB/models/user.model.js";
+
+// Post Services
+export async function createPost({ userId, title, content }) {
+  const userRecord = await user.findByPk(userId, {
+    attributes: { include: ["id"], exclude: ["password", "role"] },
+  });
+  if (userRecord) {
+    const postRecord = new Post({
+      userId,
+      title,
+      content,
+    });
+    try {
+      await postRecord.save();
+    } catch (err) {
+      console.log("-----Post created Error------");
+      if (err.name === "SequelizeValidationError") {
+        console.log(err.name, err.message.split(" ")[2].split(".")[1]);
+        const fieldMissing = err.message.split(" ")[2].split(".")[1];
+        throw new Error(`Post body missing ${fieldMissing}`, {
+          cause: { status: 400 },
+        });
+      }
+      throw err;
+    }
+    return { message: "Post created successfully." };
+  }
+  return null;
+}
+export async function deletePost({ postId, userId }) {
+  const postRecord = await Post.findByPk(postId);
+  if (postRecord) {
+    let deleteCount = 0;
+    if (postRecord.userId === Number(userId)) {
+      deleteCount = await Post.destroy({ where: { id: postId } });
+    }
+    return {
+      isPostExist: true,
+      canDelete: postRecord.userId === Number(userId),
+      deleteCount,
+    };
+  }
+  return { isPostExist: false, canDelete: false };
+}
